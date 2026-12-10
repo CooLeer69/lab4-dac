@@ -1,0 +1,18 @@
+# Файл с секретными данными
+.env
+
+# Кэш Python
+__pycache__/
+*.pyc
+
+# Кэш тестирования
+.pytest_cache/
+
+# Виртуальное окружение Python
+.venv/
+
+# Зависимости frontend
+node_modules/
+
+# Результаты сборки
+dist/
