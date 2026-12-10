@@ -1,0 +1,72 @@
+services:
+
+  # Сервис базы данных PostgreSQL
+  db:
+    image: postgres:16
+
+    # Параметры подключения берутся из .env
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+
+    # Постоянное хранилище базы данных
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+    # Проверка готовности PostgreSQL
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Серверная часть приложения
+  backend:
+
+    # Сборка по Dockerfile из каталога backend
+    build: ./backend
+
+    # Передача переменных окружения
+    env_file: .env
+
+    # Запуск после готовности базы данных
+    depends_on:
+      db:
+        condition: service_healthy
+
+    # Публикация порта backend только на локальном ПК
+    ports:
+      - "127.0.0.1:8000:${PORT:-8000}"
+
+    # Сначала выполняются миграции,
+    # затем запускается сервер Uvicorn
+    command: sh -c 'alembic upgrade head && uvicorn main:app --host 0.0.0.0 --port "$$PORT"'
+
+    # Проверка работоспособности API
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import urllib.request,os; urllib.request.urlopen(\"http://127.0.0.1:\"+os.environ[\"PORT\"]+\"/api/health\")'"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  # Клиентская часть приложения
+  frontend:
+    build: ./frontend
+
+    # Адрес backend внутри сети Docker
+    environment:
+      API_TARGET: http://backend:${PORT:-8000}
+
+    # Запуск после готовности серверной части
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    # Порт пользовательского интерфейса
+    ports:
+      - "127.0.0.1:5173:5173"
+
+# Именованный том для хранения данных PostgreSQL
+volumes:
+  pgdata:

@@ -1,0 +1,180 @@
+/* Общие параметры элементов */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f3f5f8;
+    color: #182538;
+    font-family: system-ui, sans-serif;
+}
+
+/* Основная область приложения */
+main {
+    max-width: 980px;
+    margin: 36px auto;
+    padding: 0 20px;
+}
+
+/* Верхняя часть страницы */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+small {
+    color: #64748b;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+h1 {
+    font-size: 30px;
+    margin: 6px 0 15px;
+}
+
+h2 {
+    font-size: 20px;
+    margin: 0 0 18px;
+}
+
+/* Индикатор текущего пользователя */
+.identity {
+    background: #e2e8f0;
+    border-radius: 7px;
+    padding: 10px;
+    font-weight: 600;
+}
+
+/* Расположение навигации и кнопок управления */
+nav, .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 18px;
+}
+
+/* Оформление кнопок */
+button {
+    border: 0;
+    background: #245b8e;
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    border-radius: 6px;
+    padding: 9px 14px;
+    cursor: pointer;
+}
+
+/* Недоступные кнопки */
+button:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+/* Кнопка удаления ресурса */
+.danger {
+    background: #a93038;
+}
+
+/* Блоки пользовательского интерфейса */
+section {
+    padding: 22px;
+    border: 1px solid #d5dce5;
+    border-radius: 10px;
+    background: white;
+    margin-bottom: 16px;
+}
+
+/* Двухколоночное расположение форм управления ресурсами */
+.columns {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 16px;
+}
+
+/* Форма регистрации и входа */
+.auth {
+    max-width: 560px;
+}
+
+/* Подписи полей ввода */
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+/* Текстовые поля и поля ввода пароля */
+input:not([type=checkbox]), textarea {
+    width: 100%;
+    margin-top: 5px;
+    border: 1px solid #bac6d3;
+    border-radius: 6px;
+    padding: 10px;
+    font: inherit;
+}
+
+textarea {
+    min-height: 90px;
+}
+
+/* Флажки назначения прав доступа */
+.check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Вспомогательные пояснения */
+p {
+    color: #57667a;
+    font-size: 14px;
+}
+
+/* Заголовок панели ответа сервера */
+.output h2 {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* Отображение успешного HTTP-статуса */
+.ok, .err {
+    font-size: 14px;
+    padding: 5px 9px;
+    border-radius: 5px;
+    background: #d7f0e2;
+    color: #17603c;
+}
+
+/* Отображение HTTP-ошибки */
+.err {
+    background: #fce0e0;
+    color: #982a2a;
+}
+
+/* Форматированный вывод JSON */
+pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 0;
+    background: #f2f5f8;
+    padding: 14px;
+    border-radius: 6px;
+}
+
+/* Адаптация интерфейса для небольших экранов */
+@media (max-width: 680px) {
+    .columns {
+        display: block;
+    }
+
+    header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
